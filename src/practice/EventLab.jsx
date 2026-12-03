@@ -12,7 +12,7 @@ function EventLab() {
     <div>
       <h2>Event Lab</h2>
 
-      <button onClick={sayHello()}>
+      <button onClick={sayHello}>
         Say hello
       </button>
 

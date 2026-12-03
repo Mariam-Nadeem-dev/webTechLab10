@@ -893,3 +893,15 @@ button.chip.on {
   height: 100%;
   background: #2e7d32;
 }
+
+.bar {
+  height: 14px;
+  background: #eadfd6;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #2e7d32;
+}
