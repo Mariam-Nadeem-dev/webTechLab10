@@ -860,3 +860,36 @@ body {
   background: #c9b8b5;
   cursor: not-allowed;
 }
+button {
+  background: #7b1e22;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: bold;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+button.chip {
+  background: white;
+  color: #7b1e22;
+  border: 2px solid #d9b9b0;
+}
+
+button.chip.on {
+  background: #7b1e22;
+  color: white;
+}
+
+.bar {
+  height: 14px;
+  background: #eadfd6;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #2e7d32;
+}
