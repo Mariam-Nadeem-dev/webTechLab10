@@ -1,8 +1,8 @@
 
-import FAQ from "./practice/FAQ.jsx";
+import StarRating from "./practice/StarRating.jsx";
 
 function App() {
-  return <FAQ />;
+  return <StarRating />;
 }
 
 export default App;
