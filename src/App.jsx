@@ -1,8 +1,8 @@
 
-import WaterTracker from "./practice/WaterTracker.jsx";
+import FAQ from "./practice/FAQ.jsx";
 
 function App() {
-  return <WaterTracker />;
+  return <FAQ />;
 }
 
 export default App;
