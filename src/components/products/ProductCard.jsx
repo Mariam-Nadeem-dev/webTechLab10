@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import Badge from "./Badge";
 
 function ProductCard({
@@ -12,16 +13,28 @@ function ProductCard({
   inStock,
   left,
 }) {
-  // Check whether the product is actually available
-  const available = inStock && left > 0;
+  const [qty, setQty] = useState(1);
+  const [soldOut, setSoldOut] = useState(!inStock);
+  const [showDetails, setShowDetails] = useState(false);
+  const [liked, setLiked] = useState(false);
 
-  // Show stock information
+  const available = !soldOut && left > 0;
+  const lineTotal = price * qty;
+
   const stockText = available
     ? `${left} left in stock`
     : "Out of stock";
 
+  const increaseQty = () => {
+    setQty((currentQty) => Math.min(left, currentQty + 1));
+  };
+
+  const decreaseQty = () => {
+    setQty((currentQty) => Math.max(1, currentQty - 1));
+  };
+
   return (
-    <div className={`product-card ${available ? "available" : "sold-out"}`}>
+    <article className={`product-card ${available ? "available" : "sold-out"}`}>
       <div className="image-container">
         <img
           src={image}
@@ -29,10 +42,7 @@ function ProductCard({
           className="product-image"
         />
 
-        {/* Show only one badge */}
-        {(badgeText || !available) && (
-          <Badge text={!available ? "Sold out" : badgeText} />
-        )}
+        <Badge text={!available ? "Sold out" : badgeText} />
       </div>
 
       <div className="product-content">
@@ -42,34 +52,79 @@ function ProductCard({
 
         <h3>{name}</h3>
 
-        <p className="product-description">{description}</p>
-
         <p className="price">Rs {price}</p>
 
-        {/* Show current stock information */}
         <p className={available ? "in-stock" : "out-of-stock"}>
           {stockText}
         </p>
 
-        {/* Show button according to stock availability */}
-        {available ? (
-          <button className="add-to-box-btn">
-            Add to box
-          </button>
-        ) : (
-          <button className="unavailable-btn" disabled>
-            Unavailable
-          </button>
+        {available && (
+          <>
+            <div className="quantity-control">
+              <button
+                className="quantity-btn"
+                onClick={decreaseQty}
+                disabled={qty <= 1}
+                aria-label={`Decrease ${name} quantity`}
+              >
+                −
+              </button>
+
+              <span>Qty: {qty}</span>
+
+              <button
+                className="quantity-btn"
+                onClick={increaseQty}
+                disabled={qty >= left}
+                aria-label={`Increase ${name} quantity`}
+              >
+                +
+              </button>
+            </div>
+
+            <p className="line-total">
+              Line total: Rs {lineTotal}
+            </p>
+
+            <button className="add-to-box-btn">
+              Add to cart
+            </button>
+          </>
         )}
 
-        {/* Show warning when fewer than 5 items are left */}
+        <button
+          className="stock-toggle-btn"
+          onClick={() => setSoldOut((current) => !current)}
+        >
+          {soldOut ? "Back in stock" : "Mark as sold out"}
+        </button>
+
+        <button
+          className="details-btn"
+          onClick={() => setShowDetails((current) => !current)}
+        >
+          {showDetails ? "Hide details" : "Show details"}
+        </button>
+
+        {showDetails && (
+          <p className="product-description">{description}</p>
+        )}
+
+        <button
+          className={`like-btn ${liked ? "liked" : ""}`}
+          onClick={() => setLiked((current) => !current)}
+          aria-pressed={liked}
+        >
+          {liked ? "♥ Liked" : "♡ Like"}
+        </button>
+
         {available && left < 5 && (
           <p className="low-stock">
             Only {left} left!
           </p>
         )}
       </div>
-    </div>
+    </article>
   );
 }
 

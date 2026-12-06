@@ -905,3 +905,294 @@ button.chip.on {
   height: 100%;
   background: #2e7d32;
 }
+
+/* =====================================
+   TASK 5 - PROFESSIONAL PRODUCT CARDS
+===================================== */
+
+.products-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 1450px;
+  width: 100%;
+  margin: 0 auto;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.product-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 18px;
+  background: #FFFCF8;
+  border: 1px solid #E8D2C8;
+  box-shadow: 0 8px 24px rgba(74, 20, 36, 0.10);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(74, 20, 36, 0.16);
+}
+
+.image-container {
+  height: 215px;
+  flex-basis: 215px;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-content {
+  padding: 22px 18px;
+  gap: 10px;
+}
+
+.product-content h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.product-content .price {
+  margin: 0;
+  padding: 0;
+  font-size: 21px;
+}
+
+.product-description {
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+/* Quantity controls */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px 0 2px;
+}
+
+.quantity-control span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+button.quantity-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: white;
+  font-size: 20px;
+}
+
+/* Line total */
+.line-total {
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* All product buttons */
+.product-content button {
+  width: 100%;
+  max-width: 220px;
+  min-height: 40px;
+  padding: 10px 16px;
+  margin: 0;
+  border: none;
+  border-radius: 9px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.product-content button:hover {
+  transform: translateY(-2px);
+}
+
+/* Add to box */
+.product-content .add-to-box-btn {
+  background: var(--maroon);
+  color: white;
+}
+
+.product-content .add-to-box-btn:hover {
+  background: var(--wine);
+}
+
+/* Stock toggle */
+.product-content .stock-toggle-btn {
+  background: #F2E6DF;
+  color: var(--wine);
+}
+
+.product-content .stock-toggle-btn:hover {
+  background: #E8D2C8;
+}
+
+/* Description toggle */
+.product-content .details-btn {
+  background: transparent;
+  color: var(--maroon);
+  border: 1px solid var(--line);
+}
+
+.product-content .details-btn:hover {
+  background: var(--blush);
+}
+
+/* Like button */
+.product-content .like-btn {
+  background: #FFF0EE;
+  color: var(--maroon);
+  border: 1px solid #E8C5C1;
+}
+
+.product-content .like-btn.liked {
+  background: var(--maroon);
+  color: white;
+  border-color: var(--maroon);
+}
+
+/* Stock labels */
+.in-stock {
+  color: #39734A !important;
+  font-weight: 700;
+}
+
+.out-of-stock {
+  color: #B83245 !important;
+  font-weight: 700;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .products-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .products-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .product-content {
+    padding: 18px 12px;
+  }
+
+  .image-container {
+    height: 175px;
+    flex-basis: 175px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-row {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card {
+    max-width: 390px;
+    margin: 0 auto;
+  }
+
+  .image-container {
+    height: 220px;
+    flex-basis: 220px;
+  }
+}
+
+/* =====================================
+   SHARED PRODUCT AND DRINK CARD LAYOUT
+===================================== */
+
+.drinks-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1450px;
+  width: 100%;
+  margin: 30px auto 0;
+  align-items: stretch;
+}
+
+.drinks-list .product-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.drinks-list .image-container {
+  height: 215px;
+  flex-basis: 215px;
+}
+
+.drinks-list .product-content {
+  padding: 22px 18px;
+  gap: 10px;
+}
+
+.product-content button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.product-content .quantity-btn:disabled {
+  background: #BCA9A7;
+}
+
+@media (max-width: 1100px) {
+  .drinks-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .drinks-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .drinks-list .image-container {
+    height: 175px;
+    flex-basis: 175px;
+  }
+
+  .drinks-list .product-content {
+    padding: 18px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .drinks-list {
+    grid-template-columns: 1fr;
+  }
+
+  .drinks-list .product-card {
+    max-width: 390px;
+    margin: 0 auto;
+  }
+
+  .drinks-list .image-container {
+    height: 220px;
+    flex-basis: 220px;
+  }
+}
+

@@ -27,7 +27,7 @@ export const products = [
     price: 500,
     description: "Crispy rolls with a savoury, flavourful filling.",
     inStock: false,
-    left: 0,
+    left: 10,
     image: "/images/cinnamon-rolls.jfif",
     imageAlt: "Rolls",
     badgeText: "Out of stock",
