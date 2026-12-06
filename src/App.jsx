@@ -1,27 +1,8 @@
-import ShopHeader from "./components/Layout/ShopHeader";
-import ProductSection from "./components/Products/ProductSection";
-import CafeDrinksPage from "./components/Task8/CafeDrinksPage";
-import ReviewSection from "./components/Reviews/ReviewSection";
-import Cart from "./components/Cart.jsx";
-import OrderInfo from "./components/Order/OrderInfo";
-import Footer from "./components/Layout/Footer";
+
+import CakeBuilder from "./practice/CakeBuilder.jsx";
 
 function App() {
-  return (
-    <div className="app">
-      <ShopHeader />
-
-      <main>
-        <ProductSection />
-        <CafeDrinksPage />
-        <ReviewSection />
-        <Cart />
-        <OrderInfo />
-      </main>
-
-      <Footer />
-    </div>
-  );
+  return <CakeBuilder />;
 }
 
 export default App;

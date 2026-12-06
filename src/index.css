@@ -1196,3 +1196,119 @@ button.quantity-btn {
   }
 }
 
+/* =====================================
+   TASK 6 - CAKE BUILDER
+===================================== */
+
+.cake-builder {
+  width: min(900px, 92%);
+  margin: 55px auto;
+  padding: 35px;
+  background: #FFFCF8;
+  border: 1px solid #E8D2C8;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(74, 20, 36, 0.12);
+  color: #493333;
+  text-align: center;
+}
+
+.cake-builder h2 {
+  color: #78263B;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.cake-subtitle {
+  color: #88736B;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.cake-builder h3 {
+  color: #78263B;
+  font-size: 19px;
+  margin: 26px 0 15px;
+}
+
+.cake-options,
+.cake-extras {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cake-builder button {
+  margin: 0;
+  padding: 12px 20px;
+  border: 1px solid #E4CFC5;
+  border-radius: 10px;
+  background: #F7EDE7;
+  color: #78263B;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cake-builder button:hover {
+  background: #EEDBD1;
+  transform: translateY(-2px);
+}
+
+.cake-builder button.chip.on {
+  background: #78263B;
+  color: white;
+  border-color: #78263B;
+  box-shadow: 0 4px 10px rgba(120, 38, 59, 0.2);
+}
+
+.cake-extras button {
+  min-width: 230px;
+  background: #FFF2EF;
+}
+
+.cake-total {
+  margin-top: 35px;
+  padding: 18px;
+  background: #78263B;
+  border-radius: 13px;
+}
+
+.cake-total h3 {
+  margin: 0;
+  color: white;
+  font-size: 25px;
+}
+
+.cake-summary {
+  margin: 20px 0 0;
+  color: #78263B;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .cake-builder {
+    width: 94%;
+    padding: 22px 14px;
+    margin: 30px auto;
+  }
+
+  .cake-builder h2 {
+    font-size: 27px;
+  }
+
+  .cake-builder button {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
+  .cake-extras button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
