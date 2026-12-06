@@ -1,7 +1,8 @@
-import CartBadge from "./practice/CartBadge.jsx";
+
+import StudyGoalTracker from "./practice/StudyGoalTracker.jsx";
 
 function App() {
-  return <CartBadge />;
+  return <StudyGoalTracker />;
 }
 
 export default App;

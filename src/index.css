@@ -1312,3 +1312,46 @@ button.quantity-btn {
   }
 }
 
+.study-tracker {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  text-align: center;
+  background: #fff8f0;
+  border: 2px solid #ead5c5;
+  border-radius: 16px;
+  color: #542b24;
+}
+
+.study-tracker h1 {
+  color: #7b1e22;
+}
+
+.study-tracker button {
+  background: #7b1e22;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 6px;
+  cursor: pointer;
+}
+
+.study-tracker button:hover {
+  background: #a43b3f;
+}
+
+.study-tracker .bar {
+  height: 18px;
+  background: #eadfd6;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.study-tracker .fill {
+  height: 100%;
+  background: #2e7d32;
+  transition: width 0.3s ease;
+}
+
