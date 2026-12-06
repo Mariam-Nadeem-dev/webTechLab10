@@ -1,8 +1,7 @@
-
-import CakeBuilder from "./practice/CakeBuilder.jsx";
+import CartBadge from "./practice/CartBadge.jsx";
 
 function App() {
-  return <CakeBuilder />;
+  return <CartBadge />;
 }
 
 export default App;
